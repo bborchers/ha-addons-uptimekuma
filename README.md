@@ -18,11 +18,11 @@ This repo automatically builds a multi-arch image on every published [release](h
 
 ## Release process
 
-1. In your PR, add the [uptimekuma/CHANGELOG.md](uptimekuma/CHANGELOG.md) entry for the version this PR will produce — i.e. the current latest release bumped by the label you're about to apply (major/minor/patch)
-2. Merge the PR (with label `major`, `minor`, or `patch`)
-3. [Release Drafter](.github/workflows/release-drafter.yml) automatically updates a draft release with the next version
-4. Publish the draft release → triggers build, GHCR push, and sync with `ha-addons`
+1. Use Conventional Commits in your PR (`fix`, `feat`, `BREAKING CHANGE`, or `chore(deps)` for dependency updates).
+2. Merge the PR into `main`.
+3. The [Release workflow](.github/workflows/release.yml) runs semantic-release using [`.releaserc.json`](.releaserc.json). It determines the next version and publishes a GitHub Release with generated release notes only when a release is warranted.
+4. The same workflow builds and publishes the multi-arch images for that version and notifies `ha-addons` to synchronize its metadata and changelog.
 
-**Do not add a changelog entry in a follow-up PR after the release.** Merging that follow-up PR triggers Release Drafter again for the *next* version, so the changelog permanently lags one version behind — always bump the changelog in the same PR as the change it describes.
+No manually maintained changelog or release labels are required. Documentation-only and non-releasing CI updates do not themselves trigger a version bump.
 
-See [uptimekuma/DOCS.md](uptimekuma/DOCS.md) for the add-on documentation and [uptimekuma/CHANGELOG.md](uptimekuma/CHANGELOG.md) for the version history.
+See [uptimekuma/DOCS.md](uptimekuma/DOCS.md) for the add-on documentation and [GitHub Releases](https://github.com/bborchers/ha-addons-uptimekuma/releases) for the version history.
